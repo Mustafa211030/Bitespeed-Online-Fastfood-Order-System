@@ -1,0 +1,9 @@
+{
+  "watch": [".", "config", "controllers", "middleware", "models", "routes", "utils"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "seeds", "*.test.js"],
+  "delay": 500,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

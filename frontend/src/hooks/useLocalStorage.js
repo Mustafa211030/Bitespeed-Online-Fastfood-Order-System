@@ -1,0 +1,35 @@
+import { useState, useEffect } from 'react';
+
+/**
+ * useState that persists to localStorage.
+ * Falls back to initialValue if localStorage is unavailable or corrupted.
+ */
+export function useLocalStorage(key, initialValue) {
+  const [storedValue, setStoredValue] = useState(() => {
+    try {
+      const item = localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  const setValue = (value) => {
+    try {
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      localStorage.setItem(key, JSON.stringify(valueToStore));
+    } catch (err) {
+      console.warn(`useLocalStorage: could not write key "${key}"`, err);
+    }
+  };
+
+  const removeValue = () => {
+    try {
+      localStorage.removeItem(key);
+      setStoredValue(initialValue);
+    } catch {}
+  };
+
+  return [storedValue, setValue, removeValue];
+}
